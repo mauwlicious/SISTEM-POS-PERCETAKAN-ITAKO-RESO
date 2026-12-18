@@ -1,0 +1,61 @@
+/* ===== Tema layar Kasir (Front End Dev B) =====
+   Ubah warna di blok .halaman bila tema tim berbeda (disepakati pada Hari 1). */
+.halaman {
+    -warna-utama: #1d4ed8;
+    -warna-utama-gelap: #1e3a8a;
+    -warna-latar: #f1f5f9;
+    -warna-garis: #cbd5e1;
+    -warna-teks: #0f172a;
+    -fx-background-color: -warna-latar;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.judul { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -warna-teks; }
+.subjudul { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -warna-utama-gelap; }
+.catatan { -fx-text-fill: #475569; }
+
+.kartu {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -warna-garis;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+
+.total { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -warna-utama-gelap; }
+
+.tombol-utama {
+    -fx-background-color: -warna-utama;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.tombol-utama:hover { -fx-background-color: -warna-utama-gelap; }
+.tombol-utama:disabled { -fx-opacity: 0.45; }
+
+.tombol-bahaya {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.tombol-bahaya:hover { -fx-background-color: #fecaca; }
+
+/* ===== Dashboard ===== */
+.sidebar { -fx-background-color: -warna-utama-gelap; }
+.sidebar-judul { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; }
+.sidebar-info { -fx-text-fill: #bfdbfe; }
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 10 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.menu-btn:hover { -fx-background-color: rgba(255,255,255,0.12); }
+.menu-aktif { -fx-background-color: rgba(255,255,255,0.22); -fx-font-weight: bold; }
