@@ -254,6 +254,12 @@ public class KasirGateway {
         if (akunAktif instanceof Kasir kasir) {
             return kasir;
         }
+        // Fallback otomatis: ambil dari SessionManager jika akunAktif belum diset
+        com.itakoreso.model.Akun dariSession = SessionManager.getCurrentAkun();
+        if (dariSession instanceof Kasir kasir) {
+            this.akunAktif = kasir;
+            return kasir;
+        }
         throw new KasirException("Transaksi hanya dapat dibuat oleh akun Kasir. Silakan login sebagai Kasir.");
     }
 

@@ -1,8 +1,13 @@
 package com.itakoreso.controller;
 
+import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Optional;
+
+import com.itakoreso.dao.LayananDAO;
+import com.itakoreso.model.Akun;
+import com.itakoreso.model.Layanan;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -22,43 +27,15 @@ import javafx.scene.control.TextField;
 
 public class KelolaLayananController {
 
-    // Model dummy sementara (nanti diganti com.itakoreso.model.Layanan & LayananDAO)
-    public static class DummyLayanan {
-        private final int idLayanan;
-        private String namaLayanan;
-        private String deskripsi;
-        private double harga;
-
-        public DummyLayanan(int idLayanan, String namaLayanan, String deskripsi, double harga) {
-            this.idLayanan = idLayanan;
-            this.namaLayanan = namaLayanan;
-            this.deskripsi = deskripsi;
-            this.harga = harga;
-        }
-
-        public int getIdLayanan() { return idLayanan; }
-        public String getNamaLayanan() { return namaLayanan; }
-        public String getDeskripsi() { return deskripsi; }
-        public double getHarga() { return harga; }
-        public void setNamaLayanan(String namaLayanan) { this.namaLayanan = namaLayanan; }
-        public void setDeskripsi(String deskripsi) { this.deskripsi = deskripsi; }
-        public void setHarga(double harga) { this.harga = harga; }
-    }
-
-    private static final ObservableList<DummyLayanan> DUMMY_DATA = FXCollections.observableArrayList(
-            new DummyLayanan(1, "[Banner] Spanduk Outdoor Flexi 280g", "Cetak per meter", 25000),
-            new DummyLayanan(2, "[Stiker] Stiker Vinyl A3+ Kiss Cut", "Anti air", 15000),
-            new DummyLayanan(3, "[Kartu Nama] Art Carton 260g (1 Box)", "Isi 100 lembar", 35000),
-            new DummyLayanan(4, "[Brosur] Art Paper 150g A5 (1 Rim)", "Full color 1 sisi", 180000)
-    );
-    private static int nextId = 5;
+    private final LayananDAO layananDAO = new LayananDAO();
+    private final ObservableList<Layanan> masterData = FXCollections.observableArrayList();
 
     @FXML private Label lblActiveUser;
     @FXML private TextField txtCari;
-    @FXML private TableView<DummyLayanan> tblLayanan;
-    @FXML private TableColumn<DummyLayanan, Integer> colId;
-    @FXML private TableColumn<DummyLayanan, String> colNama;
-    @FXML private TableColumn<DummyLayanan, String> colHarga;
+    @FXML private TableView<Layanan> tblLayanan;
+    @FXML private TableColumn<Layanan, Integer> colId;
+    @FXML private TableColumn<Layanan, String> colNama;
+    @FXML private TableColumn<Layanan, String> colHarga;
 
     @FXML private ComboBox<String> cbKategori;
     @FXML private TextField txtNamaLayanan;
@@ -70,11 +47,11 @@ public class KelolaLayananController {
     @FXML private Button btnHapus;
 
     private final NumberFormat rupiahFormat = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"));
-    private DummyLayanan selectedLayanan;
+    private Layanan selectedLayanan;
 
     @FXML
     public void initialize() {
-        SessionManager.DummyAkun aktif = SessionManager.getCurrentAkun();
+        Akun aktif = SessionManager.getCurrentAkun();
         if (aktif != null) {
             lblActiveUser.setText(aktif.getNamaPengguna() + " (" + aktif.getRole() + ")");
         }
@@ -88,7 +65,7 @@ public class KelolaLayananController {
         colNama.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNamaLayanan()));
         colHarga.setCellValueFactory(data -> new SimpleStringProperty(rupiahFormat.format(data.getValue().getHarga())));
 
-        FilteredList<DummyLayanan> filtered = new FilteredList<>(DUMMY_DATA, p -> true);
+        FilteredList<Layanan> filtered = new FilteredList<>(masterData, p -> true);
         txtCari.textProperty().addListener((obs, oldVal, newVal) -> {
             String keyword = newVal == null ? "" : newVal.toLowerCase().trim();
             filtered.setPredicate(l -> keyword.isEmpty() || l.getNamaLayanan().toLowerCase().contains(keyword));
@@ -99,32 +76,54 @@ public class KelolaLayananController {
             if (newSel != null) populateForm(newSel);
         });
 
+        loadDataFromDatabase();
         resetForm();
+    }
+
+    private void loadDataFromDatabase() {
+        try {
+            masterData.setAll(layananDAO.getAll());
+        } catch (SQLException e) {
+            SessionManager.showAlert(Alert.AlertType.ERROR, "Error Database",
+                    "Gagal memuat data layanan dari PostgreSQL:\n" + e.getMessage());
+        }
     }
 
     @FXML
     private void handleTambah() {
-        DummyLayanan baru = buildFromForm(nextId);
+        Layanan baru = buildFromForm(0);
         if (baru == null) return;
-        nextId++;
-        DUMMY_DATA.add(baru);
-        SessionManager.showAlert(Alert.AlertType.INFORMATION, "Berhasil", "Layanan baru ditambahkan (Mode Dummy).");
-        resetForm();
+
+        try {
+            if (layananDAO.insert(baru)) {
+                loadDataFromDatabase();
+                SessionManager.showAlert(Alert.AlertType.INFORMATION, "Berhasil",
+                        "Layanan baru berhasil disimpan ke database.");
+                resetForm();
+            }
+        } catch (SQLException e) {
+            SessionManager.showAlert(Alert.AlertType.ERROR, "Gagal Simpan",
+                    "Gagal menambahkan layanan ke database:\n" + e.getMessage());
+        }
     }
 
     @FXML
     private void handleUbah() {
         if (selectedLayanan == null) return;
-        DummyLayanan updated = buildFromForm(selectedLayanan.getIdLayanan());
+        Layanan updated = buildFromForm(selectedLayanan.getIdLayanan());
         if (updated == null) return;
 
-        selectedLayanan.setNamaLayanan(updated.getNamaLayanan());
-        selectedLayanan.setHarga(updated.getHarga());
-        selectedLayanan.setDeskripsi(updated.getDeskripsi());
-        tblLayanan.refresh();
-
-        SessionManager.showAlert(Alert.AlertType.INFORMATION, "Berhasil", "Layanan diperbarui (Mode Dummy).");
-        resetForm();
+        try {
+            if (layananDAO.update(updated)) {
+                loadDataFromDatabase();
+                SessionManager.showAlert(Alert.AlertType.INFORMATION, "Berhasil",
+                        "Data layanan berhasil diperbarui di database.");
+                resetForm();
+            }
+        } catch (SQLException e) {
+            SessionManager.showAlert(Alert.AlertType.ERROR, "Gagal Ubah",
+                    "Gagal memperbarui layanan di database:\n" + e.getMessage());
+        }
     }
 
     @FXML
@@ -133,16 +132,28 @@ public class KelolaLayananController {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Konfirmasi Hapus");
         confirm.setHeaderText(null);
-        confirm.setContentText("Hapus layanan \"" + selectedLayanan.getNamaLayanan() + "\"?");
+        confirm.setContentText("Hapus layanan \"" + selectedLayanan.getNamaLayanan() + "\" dari database?");
         Optional<ButtonType> result = confirm.showAndWait();
 
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            DUMMY_DATA.remove(selectedLayanan);
-            resetForm();
+            try {
+                if (layananDAO.delete(selectedLayanan.getIdLayanan())) {
+                    loadDataFromDatabase();
+                    SessionManager.showAlert(Alert.AlertType.INFORMATION, "Berhasil",
+                            "Layanan berhasil dihapus dari database.");
+                    resetForm();
+                }
+            } catch (SQLException e) {
+                SessionManager.showAlert(Alert.AlertType.ERROR, "Gagal Hapus",
+                        "Layanan tidak dapat dihapus (kemungkinan sudah dipakai pada transaksi pesanan):\n" + e.getMessage());
+            }
         }
     }
 
-    @FXML private void handleBatal() { resetForm(); }
+    @FXML
+    private void handleBatal() {
+        resetForm();
+    }
 
     @FXML
     private void goToKelolaPengguna() {
@@ -156,7 +167,7 @@ public class KelolaLayananController {
         SessionManager.switchScene(tblLayanan, "/fxml/LoginView.fxml", "ITAKO RESO - Login", 640, 460);
     }
 
-    private DummyLayanan buildFromForm(int id) {
+    private Layanan buildFromForm(int id) {
         String kategori = cbKategori.getValue();
         String namaRaw = txtNamaLayanan.getText().trim();
         String hargaRaw = txtHarga.getText().trim();
@@ -178,10 +189,10 @@ public class KelolaLayananController {
         String formattedNama = (kategori != null && !kategori.isEmpty())
                 ? "[" + kategori + "] " + namaRaw
                 : namaRaw;
-        return new DummyLayanan(id, formattedNama, deskripsi.isEmpty() ? "-" : deskripsi, harga);
+        return new Layanan(id, formattedNama, deskripsi.isEmpty() ? "-" : deskripsi, harga);
     }
 
-    private void populateForm(DummyLayanan layanan) {
+    private void populateForm(Layanan layanan) {
         selectedLayanan = layanan;
         String fullNama = layanan.getNamaLayanan();
         if (fullNama.startsWith("[") && fullNama.contains("] ")) {

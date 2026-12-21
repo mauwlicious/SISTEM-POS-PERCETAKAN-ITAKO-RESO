@@ -1,6 +1,12 @@
 package com.itakoreso.controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
+
+import com.itakoreso.dao.AkunDAO;
+import com.itakoreso.model.Admin;
+import com.itakoreso.model.Akun;
+import com.itakoreso.model.Kasir;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -16,6 +22,8 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class LoginController {
+
+    private final AkunDAO akunDAO = new AkunDAO();
 
     @FXML private TextField txtUsername;
     @FXML private PasswordField txtPassword;
@@ -38,36 +46,33 @@ public class LoginController {
             return;
         }
 
-        // Autentikasi dummy sementara (nanti diganti akunDAO.login(username, password))
-        SessionManager.DummyAkun akun = SessionManager.DUMMY_AKUN_LIST.stream()
-                .filter(a -> a.getUsername().equals(username) && a.getPassword().equals(password))
-                .findFirst()
-                .orElse(null);
+        Akun akun;
+        try {
+            akun = akunDAO.login(username, password);
+        } catch (SQLException e) {
+            showError("Gagal terhubung ke database PostgreSQL. Cek Pengaturan Database.\nDetail: " + e.getMessage());
+            return;
+        }
 
         if (akun == null) {
-            showError("Username atau kata sandi salah. (Dummy: admin/admin123 atau kasir/kasir123)");
+            showError("Username atau kata sandi salah.");
             return;
         }
 
         SessionManager.setCurrentAkun(akun);
 
-        if (akun instanceof SessionManager.DummyAdmin) {
+        if (akun instanceof Admin) {
             SessionManager.switchScene(
                     btnLogin,
                     "/fxml/KelolaLayanan.fxml",
                     "ITAKO RESO - Dashboard Admin (Kelola Layanan)",
                     1080, 680
             );
-        } else if (akun instanceof SessionManager.DummyKasir) {
-            if (getClass().getResource("/fxml/TransaksiPOS.fxml") == null) {
-                SessionManager.showAlert(Alert.AlertType.INFORMATION, "Login Kasir Berhasil",
-                        "Autentikasi Kasir sukses!\nLayar TransaksiPOS.fxml sedang dikerjakan oleh Front End Dev B.");
-                return;
-            }
+        } else if (akun instanceof Kasir) {
             SessionManager.switchScene(
                     btnLogin,
-                    "/fxml/TransaksiPOS.fxml",
-                    "ITAKO RESO - Transaksi POS Kasir",
+                    "/fxml/DashboardKasir.fxml",
+                    "ITAKO RESO - Dashboard Kasir",
                     1150, 700
             );
         }
