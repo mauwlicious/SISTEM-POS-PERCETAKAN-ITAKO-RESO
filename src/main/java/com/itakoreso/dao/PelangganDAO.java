@@ -49,6 +49,10 @@ public class PelangganDAO {
         return null;
     }
 
+    public List<Pelanggan> search(String keyword) throws SQLException {
+        return searchByNamaOrTelepon(keyword);
+    }
+
     public List<Pelanggan> searchByNamaOrTelepon(String keyword) throws SQLException {
         if (keyword == null || keyword.trim().isEmpty()) {
             return getAll();
