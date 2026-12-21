@@ -87,4 +87,8 @@ public abstract class Akun {
     }
 
     public abstract void tampilProfil();
+
+    public String getInfoProfil() {
+        return String.format("%s (@%s) - %s", getNamaPengguna(), getUsername(), getRole());
+    }
 }

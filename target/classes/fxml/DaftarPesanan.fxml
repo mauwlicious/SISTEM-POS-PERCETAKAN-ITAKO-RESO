@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.itakoreso.controller.DaftarPesananController"
+            stylesheets="@../css/kasir.css" styleClass="halaman"
+            prefWidth="960" prefHeight="680">
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="16" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label text="Daftar Pesanan" styleClass="judul"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="tfCari" promptText="Cari ID atau nama pelanggan" prefWidth="280"/>
+                <Label text="Status:"/>
+                <ComboBox fx:id="cbFilterStatus" prefWidth="160"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Muat Ulang" onAction="#muatUlang"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.5">
+            <padding>
+                <Insets right="16" left="16"/>
+            </padding>
+            <TableView fx:id="tblPesanan">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <placeholder>
+                    <Label text="Belum ada pesanan"/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" maxWidth="70"/>
+                    <TableColumn fx:id="colTanggal" text="Tanggal"/>
+                    <TableColumn fx:id="colPelanggan" text="Pelanggan" minWidth="130"/>
+                    <TableColumn fx:id="colStatus" text="Status Pesanan"/>
+                    <TableColumn fx:id="colBayar" text="Pembayaran"/>
+                    <TableColumn fx:id="colTotal" text="Total"/>
+                    <TableColumn fx:id="colTerbayar" text="Terbayar"/>
+                    <TableColumn fx:id="colSisa" text="Sisa"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Rincian Item" styleClass="subjudul"/>
+                    <TableView fx:id="tblDetail" VBox.vgrow="ALWAYS">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <placeholder>
+                            <Label text="Pilih pesanan untuk melihat rincian"/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colDLayanan" text="Layanan" minWidth="140"/>
+                            <TableColumn fx:id="colDHarga" text="Harga"/>
+                            <TableColumn fx:id="colDJumlah" text="Jml" maxWidth="60"/>
+                            <TableColumn fx:id="colDSubtotal" text="Subtotal"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Riwayat Pembayaran" styleClass="subjudul"/>
+                    <TableView fx:id="tblBayar" VBox.vgrow="ALWAYS">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <placeholder>
+                            <Label text="Belum ada pembayaran"/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colBTanggal" text="Tanggal"/>
+                            <TableColumn fx:id="colBMetode" text="Metode"/>
+                            <TableColumn fx:id="colBJumlah" text="Dibayar"/>
+                            <TableColumn fx:id="colBKembalian" text="Kembalian"/>
+                            <TableColumn fx:id="colBStatus" text="Status" maxWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="kartu">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label text="Ubah status ke:"/>
+            <ComboBox fx:id="cbStatusBaru" prefWidth="160"/>
+            <Button fx:id="btnUbahStatus" text="Simpan Status" onAction="#ubahStatus"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblSisa" styleClass="catatan"/>
+            <Button fx:id="btnLunasi" text="Proses Pelunasan DP" styleClass="tombol-utama" onAction="#lunasi"/>
+        </HBox>
+    </bottom>
+</BorderPane>

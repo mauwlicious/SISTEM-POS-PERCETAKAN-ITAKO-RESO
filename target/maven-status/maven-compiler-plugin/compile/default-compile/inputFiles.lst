@@ -1,19 +1,28 @@
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Akun.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\config\ConfigManager.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\PrimaryController.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Detail_Pesanan.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\dao\AkunDAO.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Pesanan.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\Launcher.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\config\DatabaseConnection.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\dao\PelangganDAO.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\MainApp.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Admin.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Kasir.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\SecondaryController.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\dao\TransaksiDAO.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Layanan.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Pembayaran.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\App.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\dao\LayananDAO.java
-C:\Users\ASUS\OneDrive\vsc pita sem 3\kerja\SISTEM-POS-PERCETAKAN-ITAKO-RESO\src\main\java\com\itakoreso\model\Pelanggan.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\KelolaLayananController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\config\ConfigManager.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\DbConfigController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\SessionManager.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\dao\LayananDAO.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\PesananRow.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\dao\PelangganDAO.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\DashboardKasirController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\LoginController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Akun.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Detail_Pesanan.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\KasirGateway.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\config\DatabaseConnection.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Pesanan.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\ItemKeranjang.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\Launcher.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\MainApp.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Kasir.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Layanan.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Admin.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\KelolaPenggunaController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\DaftarPesananController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\TransaksiPOSController.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Pembayaran.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\dao\TransaksiDAO.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\model\Pelanggan.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\controller\UiUtil.java
+F:\sem3\oopsbd\jadi\itakoresopos\src\main\java\com\itakoreso\dao\AkunDAO.java

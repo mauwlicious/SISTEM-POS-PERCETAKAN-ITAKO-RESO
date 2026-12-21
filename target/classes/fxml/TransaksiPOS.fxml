@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.itakoreso.controller.TransaksiPOSController"
+            stylesheets="@../css/kasir.css" styleClass="halaman"
+            prefWidth="960" prefHeight="680">
+    <top>
+        <VBox spacing="2">
+            <padding>
+                <Insets top="16" right="16" bottom="4" left="16"/>
+            </padding>
+            <Label text="Transaksi POS" styleClass="judul"/>
+            <Label text="Pilih pelanggan dan layanan di kiri, periksa keranjang dan pembayaran di kanan." styleClass="catatan"/>
+        </VBox>
+    </top>
+    <center>
+        <HBox spacing="16">
+            <padding>
+                <Insets top="10" right="16" bottom="16" left="16"/>
+            </padding>
+
+            <!-- ===================== SISI KIRI ===================== -->
+            <VBox spacing="10" styleClass="kartu" prefWidth="360" minWidth="330" maxWidth="400">
+                <Label text="1. Pelanggan" styleClass="subjudul"/>
+                <TextField fx:id="tfCariPelanggan" promptText="Cari nama atau no. telepon"/>
+                <ComboBox fx:id="cbPelanggan" promptText="Pilih pelanggan" maxWidth="Infinity"/>
+                <Button text="+ Pelanggan Baru" onAction="#pelangganBaru"/>
+
+                <Separator>
+                    <padding>
+                        <Insets top="6" bottom="6"/>
+                    </padding>
+                </Separator>
+
+                <Label text="2. Layanan" styleClass="subjudul"/>
+                <ComboBox fx:id="cbLayanan" promptText="Pilih layanan" maxWidth="Infinity"/>
+                <Label fx:id="lblHargaSatuan" text="Harga satuan: -" styleClass="catatan"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Jumlah"/>
+                    <Spinner fx:id="spJumlah" editable="true" prefWidth="120"/>
+                </HBox>
+                <Button text="Tambah Item" maxWidth="Infinity" styleClass="tombol-utama" onAction="#tambahItem"/>
+            </VBox>
+
+            <!-- ===================== SISI KANAN ===================== -->
+            <VBox spacing="10" styleClass="kartu" HBox.hgrow="ALWAYS">
+                <Label text="3. Keranjang (Detail Pesanan)" styleClass="subjudul"/>
+                <TableView fx:id="tblKeranjang" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="Keranjang masih kosong"/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colLayanan" text="Layanan" minWidth="160"/>
+                        <TableColumn fx:id="colHarga" text="Harga Satuan"/>
+                        <TableColumn fx:id="colJumlah" text="Jumlah" maxWidth="90"/>
+                        <TableColumn fx:id="colSubtotal" text="Subtotal"/>
+                    </columns>
+                </TableView>
+                <HBox>
+                    <Button fx:id="btnHapusItem" text="Hapus Item Terpilih" onAction="#hapusItem"/>
+                </HBox>
+
+                <Separator/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Total Bayar" styleClass="subjudul"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblTotal" text="Rp 0" styleClass="total"/>
+                </HBox>
+
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Metode Pembayaran" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbMetode" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Jumlah Bayar" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <HBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <TextField fx:id="tfJumlahBayar" promptText="contoh: 50000" HBox.hgrow="ALWAYS"/>
+                        <Button text="Uang Pas" onAction="#uangPas"/>
+                    </HBox>
+
+                    <Label text="Kembalian" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblKembalian" text="Rp 0" styleClass="subjudul"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Status Pembayaran" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblStatusBayar" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Batal Transaksi" styleClass="tombol-bahaya" onAction="#batal"/>
+                    <Button fx:id="btnProses" text="Proses Transaksi" styleClass="tombol-utama"
+                            onAction="#prosesTransaksi"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

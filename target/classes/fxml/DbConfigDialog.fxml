@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="420.0" spacing="14.0"
+      stylesheets="@../css/style.css"
+      style="-fx-background-color: #FFFFFF;"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.itakoreso.controller.DbConfigController">
+
+    <padding>
+        <Insets top="22" right="24" bottom="22" left="24"/>
+    </padding>
+
+    <Label text="Pengaturan Koneksi PostgreSQL" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label text="Konfigurasi disimpan pada berkas db.properties di folder aplikasi."
+           style="-fx-text-fill: #64748B; -fx-font-size: 12px;" wrapText="true"/>
+
+    <Separator/>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="120.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Host" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHost" promptText="localhost" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Port" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPort" promptText="5432" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nama Database" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDatabase" promptText="db_pos_itakoreso" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Username" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtUser" promptText="postgres" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Password" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="txtPassword" promptText="Password PostgreSQL" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="lblStatus" wrapText="true" style="-fx-font-size: 12px;"/>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Uji Koneksi" onAction="#handleTestConnection" styleClass="btn-warning"/>
+        <Button text="Simpan" onAction="#handleSave" styleClass="btn-primary"/>
+        <Button text="Tutup" onAction="#handleClose" styleClass="btn-secondary"/>
+    </HBox>
+</VBox>

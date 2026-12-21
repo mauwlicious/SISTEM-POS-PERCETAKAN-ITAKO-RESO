@@ -28,6 +28,17 @@ public class Detail_Pesanan {
         this.subtotal = subtotal;
     }
 
+    // ---> TEMPEL DI BAWAH CONSTRUCTOR TERAKHIR <---
+    public Detail_Pesanan(Layanan layanan, int jumlah) {
+        this();
+        this.layanan = layanan;
+        this.jumlah = jumlah;
+        if (layanan != null) {
+            this.hargaSatuan = layanan.getHarga();
+        }
+        hitungSubtotal();
+    }
+
     public int getIdDetail() {
         return idDetail;
     }

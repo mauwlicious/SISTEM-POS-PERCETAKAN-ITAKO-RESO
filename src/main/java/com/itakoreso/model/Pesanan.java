@@ -30,6 +30,14 @@ public class Pesanan {
         setTotalHarga(totalHarga);
         setPelanggan(pelanggan);
         setKasir(kasir);
+
+        
+    }
+
+    public Pesanan(Pelanggan pelanggan, Kasir kasir) {
+        this();
+        setPelanggan(pelanggan);
+        setKasir(kasir);
     }
 
     public int getIdPesanan() {

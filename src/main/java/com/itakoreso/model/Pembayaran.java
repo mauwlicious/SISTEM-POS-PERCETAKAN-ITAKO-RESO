@@ -33,6 +33,11 @@ public class Pembayaran {
         setIdPesanan(idPesanan);
     }
 
+    // ---> TEMPEL DI BAWAH CONSTRUCTOR TERAKHIR <---
+    public Pembayaran(String metodePembayaran, double jumlahBayar, double kembalian, String statusPembayaran) {
+        this(0, new java.sql.Timestamp(System.currentTimeMillis()), metodePembayaran, jumlahBayar, kembalian, statusPembayaran);
+    }
+
     public int getIdPembayaran() {
         return idPembayaran;
     }
