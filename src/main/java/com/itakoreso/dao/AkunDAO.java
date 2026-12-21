@@ -99,6 +99,40 @@ public class AkunDAO {
         }
     }
 
+    public boolean update(Akun akun, boolean ubahPassword) throws SQLException {
+        if (ubahPassword) {
+            return update(akun);
+        }
+
+        if (akun == null) {
+            throw new IllegalArgumentException("Data akun tidak boleh null.");
+        }
+        if (akun.getIdPengguna() <= 0) {
+            throw new IllegalArgumentException("ID pengguna harus lebih dari 0.");
+        }
+        if (akun.getNamaPengguna() == null || akun.getNamaPengguna().trim().isEmpty()) {
+            throw new IllegalArgumentException("Nama pengguna wajib diisi.");
+        }
+        if (akun.getUsername() == null || akun.getUsername().trim().isEmpty()) {
+            throw new IllegalArgumentException("Username wajib diisi.");
+        }
+        String peranValid = normalisasiPeran(akun.getRole());
+
+        String sql = "UPDATE pengguna SET nama_pengguna = ?, username = ?, peran = ? " +
+                     "WHERE id_pengguna = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, akun.getNamaPengguna().trim());
+            stmt.setString(2, akun.getUsername().trim());
+            stmt.setString(3, peranValid);
+            stmt.setInt(4, akun.getIdPengguna());
+
+            return stmt.executeUpdate() > 0;
+        }
+    }
+
     public boolean delete(int idPengguna) throws SQLException {
         if (idPengguna <= 0) {
             throw new IllegalArgumentException("ID pengguna tidak valid untuk dihapus.");
