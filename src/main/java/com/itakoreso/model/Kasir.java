@@ -27,4 +27,9 @@ public class Kasir extends Akun {
         System.out.println("Username : " + getUsername());
         System.out.println("Peran    : " + getRole());
     }
+
+    @Override
+    public String getInfoProfil() {
+        return String.format("[KASIR] %s (@%s) | ID: %d", getNamaPengguna(), getUsername(), getIdPengguna());
+    }
 }
