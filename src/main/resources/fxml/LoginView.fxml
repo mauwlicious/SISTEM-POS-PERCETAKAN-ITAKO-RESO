@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="460.0" prefWidth="640.0"
+           stylesheets="@../css/style.css"
+           xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.itakoreso.controller.LoginController">
+
+    <VBox alignment="CENTER" maxWidth="380.0" spacing="16.0" styleClass="card">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="4.0">
+            <Label text="ITAKO RESO POS" styleClass="page-title"/>
+            <Label text="Sistem POS &amp; Pesanan Percetakan" style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <Separator/>
+
+        <VBox spacing="6.0">
+            <Label text="Username" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtUsername" promptText="Masukkan username"/>
+        </VBox>
+
+        <VBox spacing="6.0">
+            <Label text="Kata Sandi" style="-fx-font-weight: bold;"/>
+            <PasswordField fx:id="txtPassword" promptText="Masukkan kata sandi" onAction="#handleLogin"/>
+        </VBox>
+
+        <Label fx:id="lblError" textFill="#DC2626" wrapText="true" visible="false" managed="false"/>
+
+        <HBox spacing="10.0" alignment="CENTER">
+            <Button fx:id="btnLogin" text="Login" onAction="#handleLogin"
+                    styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnBatal" text="Batal" onAction="#handleBatal"
+                    styleClass="btn-secondary" prefWidth="95.0"/>
+        </HBox>
+
+        <Separator/>
+
+        <HBox alignment="CENTER">
+            <Hyperlink fx:id="linkDbConfig" text="⚙ Pengaturan Koneksi Database"
+                       onAction="#handleOpenDbConfig" style="-fx-font-size: 12px;"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="680.0" prefWidth="1080.0"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.itakoreso.controller.KelolaLayananController">
+
+    <!-- Sidebar Navigasi Admin -->
+    <left>
+        <VBox prefWidth="230.0" spacing="10.0" styleClass="sidebar">
+            <Label text="ITAKO RESO" styleClass="sidebar-title"/>
+            <Label text="Panel Administrator" styleClass="sidebar-subtitle"/>
+            <Separator style="-fx-opacity: 0.2;"/>
+
+            <Button text="📦  Kelola Layanan" maxWidth="Infinity"
+                    styleClass="nav-button, nav-button-active"/>
+            <Button text="👥  Kelola Pengguna" maxWidth="Infinity"
+                    onAction="#goToKelolaPengguna" styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="4.0" style="-fx-background-color: #0F172A; -fx-padding: 10; -fx-background-radius: 6;">
+                <Label text="Login Sebagai:" style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;"/>
+                <Label fx:id="lblActiveUser" text="Admin" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold;" wrapText="true"/>
+            </VBox>
+
+            <Button text="🚪  Logout" maxWidth="Infinity"
+                    onAction="#handleLogout" styleClass="btn-danger"/>
+        </VBox>
+    </left>
+
+    <!-- Konten Utama -->
+    <center>
+        <VBox spacing="16.0">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="Kelola Data Layanan Percetakan" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtCari" promptText="Cari nama layanan..." prefWidth="240.0"/>
+            </HBox>
+
+            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                <!-- Tabel Layanan -->
+                <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="Daftar Layanan" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                    <TableView fx:id="tblLayanan" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="65.0"/>
+                            <TableColumn fx:id="colNama" text="Nama Layanan (Kategori &amp; Nama)" prefWidth="310.0"/>
+                            <TableColumn fx:id="colHarga" text="Harga Satuan (Rp)" prefWidth="150.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Form Input CRUD -->
+                <VBox prefWidth="310.0" spacing="12.0" styleClass="card">
+                    <Label text="Form Layanan" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                    <Separator/>
+
+                    <VBox spacing="5.0">
+                        <Label text="Kategori Layanan"/>
+                        <ComboBox fx:id="cbKategori" maxWidth="Infinity" promptText="Pilih kategori"/>
+                    </VBox>
+
+                    <VBox spacing="5.0">
+                        <Label text="Nama Layanan"/>
+                        <TextField fx:id="txtNamaLayanan" promptText="Contoh: Spanduk Outdoor Flexi"/>
+                    </VBox>
+
+                    <VBox spacing="5.0">
+                        <Label text="Harga Satuan (Rp)"/>
+                        <TextField fx:id="txtHarga" promptText="Contoh: 25000"/>
+                    </VBox>
+
+                    <VBox spacing="5.0">
+                        <Label text="Deskripsi (Opsional - Objek Java)"/>
+                        <TextArea fx:id="txtDeskripsi" prefRowCount="2" promptText="Keterangan singkat"/>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <GridPane hgap="8.0" vgap="8.0">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50.0"/>
+                            <ColumnConstraints percentWidth="50.0"/>
+                        </columnConstraints>
+
+                        <Button fx:id="btnTambah" text="Tambah" onAction="#handleTambah"
+                                styleClass="btn-primary" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Button fx:id="btnUbah" text="Ubah" onAction="#handleUbah"
+                                styleClass="btn-warning" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Button fx:id="btnHapus" text="Hapus" onAction="#handleHapus"
+                                styleClass="btn-danger" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Button fx:id="btnBatal" text="Batal" onAction="#handleBatal"
+                                styleClass="btn-secondary" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
