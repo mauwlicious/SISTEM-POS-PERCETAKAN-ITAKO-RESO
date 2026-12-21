@@ -27,4 +27,9 @@ public class Admin extends Akun {
         System.out.println("Username : " + getUsername());
         System.out.println("Peran    : " + getRole());
     }
+
+    @Override
+    public String getInfoProfil() {
+        return String.format("[ADMIN] %s (@%s) | ID: %d", getNamaPengguna(), getUsername(), getIdPengguna());
+    }
 }
